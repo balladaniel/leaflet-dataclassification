@@ -2,13 +2,15 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5194/isprs--archives--XLVIII--4--W12--2024--3--2024-green)](https://doi.org/10.5194/isprs-archives-XLVIII-4-W12-2024-3-2024)
 
+Single-step data classification, symbology and legend creation for quantitative GeoJSON data powered, Leaflet-based thematic maps
+
+![Screenshot of example maps created with the plugin. Samples.](screenshots.png)
+
 Classifies quantitative data from attributes, styles the features appropriately and also creates a clean, simple and appealing legend depicting the value classes and their associated symbols, all combined in a single step. Classifying point features can be done based on symbol color and size, line features based on color and width, polygon features based on fill color (for choropleth maps) and fill pattern (hatch fill). Extends the L.geoJSON layer.
 
 Aims to simplify data visualization and creation of elegant thematic web maps with Leaflet using GeoJSON data, with a more traditional approach of thematic cartography. Although tutorials for defining style functions (to retrieve class colors through pre-defined conditional statements) and basic legend creation exist for Leaflet, those are static (are only created for a specific dataset) and might require using GIS software beforehand to classify and style the dataset properly (to get class boundaries and exact colors), in order to have a visualization that gets the message through. This customizable plugin automates all this and can easily be used for any dataset with quantitative data. As it extends L.GeoJSON, you can have multiple layers of this (with a matched legend for each) to create a more complex data visualization.
 
-**Supports both [Leaflet 2.0](https://github.com/Leaflet/Leaflet/releases/tag/v2.0.0-beta.5) and Leaflet 1.9.4. See usage below.**
-
-![Screenshot of example maps created with the plugin. Samples.](screenshots.png)
+**Works with both [Leaflet 2.0](https://github.com/Leaflet/Leaflet/releases/tag/v2.0.0-beta.5) and Leaflet 1.9.4. See usage below.**
 
 ## Features
 - Classification and styling of:
@@ -52,106 +54,87 @@ All features in the examples maps listed here have bound tooltips (a default Lea
 | Polygons | 3220 | Choropleth  | Color |  [polygons_c2.html](https://balladaniel.github.io/leaflet-dataclassification/examples/polygons_c2.html)  |
 | Polygons | 334 | Hatched fill pattern | Texture (width and angle of hatches) | [polygons_h.html](https://balladaniel.github.io/leaflet-dataclassification/examples/polygons_h.html) |
 
-## Requirements
-- [Leaflet](https://github.com/Leaflet/Leaflet) (tested with v2.0.0-beta.5 global and v1.9.4)
+## Usage
+The plugin aims to maintain compatibility with both Leaflet 2.0 and 1.9. Since the modernization brought by Leaflet 2.0, the plugin now has a separate ES module build and a global build, the latter of which reads Leaflet from the global `L` and adds the `L.DataClassification` class to it. Factory `L.dataClassification` is only added on Leaflet 1.x. This somewhat complicates usage documentation, covering multiple scenarios. Tested with Leaflet v2.0.0-beta.5 and v1.9.4.
 
-### External dependencies
-- [simple-statistics.js](https://github.com/simple-statistics/simple-statistics) (tested with v8.0.0)
-- [chroma.js](https://github.com/gka/chroma.js) (tested with v3.3.0)
-- [leaflet-hatchclass](https://github.com/samanbey/leaflet-hatchclass) (only if you intend to use hatch pattern fills for polygons)
+### Leaflet 2.0 + ES module build
 
-### Leaflet 2.0 and newer
-⚠️ **Currently, when used with Leaflet v2, the global Leaflet script is required, which declares the global L for backwards compatibility.** 
-
-Include Leaflet v2, the plugin itself (`leaflet-dataclassification.css` and `leaflet-dataclassification.js`) and plugin dependencies in your code. You can also link them through CDN and GitHub Pages:
+Include Leaflet 2.0 (in an import map) and the stylesheet of the plugin (`leaflet-dataclassification.css`). In your `module` type script, import the `DataClassification` class of the plugin's ES build, plus import parts of Leaflet you need. You can also link them through CDN and GitHub Pages (not recommended for use in a production/live environment):
 ``` html
-<!-- Leaflet v2.0.0-beta.5 GLOBAL -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet@2.0.0-beta.5/dist/leaflet.css" />
-<script src="https://unpkg.com/leaflet@2.0.0-beta.5/dist/leaflet-global.js"></script>	
-<!-- plugin dependencies -->
-<script src="https://balladaniel.github.io/leaflet-dataclassification/lib/simple-statistics.min.js"></script>	<!-- simple-statistics/simple-statistics -->
-<script src="https://balladaniel.github.io/leaflet-dataclassification/lib/chroma.min.cjs"></script>				<!-- gka/chroma.js -->
-<script src="https://balladaniel.github.io/leaflet-dataclassification/lib/leaflet-hatchclass.js"></script> 		<!-- samanbey/leaflet-hatchclass -->
-<!-- leaflet-dataclassification -->
-<link rel="stylesheet" href="https://balladaniel.github.io/leaflet-dataclassification/leaflet-dataclassification.css" />
-<script src="https://balladaniel.github.io/leaflet-dataclassification/leaflet-dataclassification.js"></script>
+<!-- leaflet v2 with an import map -->	
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.css" />
+<script type="importmap">
+    {"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.js"}}
+</script>
+<!-- leaflet-dataclassification (stylesheet only) -->	
+<link rel="stylesheet" href="https://balladaniel.github.io/leaflet-dataclassification/dist/leaflet-dataclassification.css" />	
+
+<script type="module">
+    import {LeafletMap, TileLayer} from 'leaflet';
+    import {DataClassification} from 'https://balladaniel.github.io/leaflet-dataclassification/dist/leaflet-dataclassification.js';
+
+    const layer = new DataClassification(data, {
+        mode: 'quantile',
+        classes: 4,
+        field: 'population',
+        ...
+    }).addTo(map);
+</script>
 ```
 
-### Leaflet 1.9.4
+### Leaflet 2.0 + plain script (using the global `L`)
 
-Include Leaflet v1.9.4, the plugin itself (`leaflet-dataclassification.css` and `leaflet-dataclassification.js`) and plugin dependencies in your code. You can also link them through CDN and GitHub Pages:
+Leaflet 2.0 does not have factory functions, so if you load Leaflet 2.0's global `leaflet-global.js`, also load the plugin's global build `leaflet-dataclassification-global.js`. In this case use `new L.DataClassification(data, options)`.
+``` html
+<!-- leaflet v2 GLOBAL -->	
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.css" />
+<script src="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet-global.js"></script>
+<!-- leaflet-dataclassification GLOBAL -->	
+<link rel="stylesheet" href="https://balladaniel.github.io/leaflet-dataclassification/dist/leaflet-dataclassification.css" />	
+<script src="https://balladaniel.github.io/leaflet-dataclassification/dist/leaflet-dataclassification-global.js"></script>
+
+<script>
+    const layer = new L.DataClassification(data, {
+        mode: 'quantile',
+        classes: 4,
+        field: 'population',
+        ...
+    }).addTo(map);
+</script>
+```
+
+### Leaflet 1.9.4 + plain script (using the global `L`)
+
+Include Leaflet v1.9.4 and the plugin itself (`leaflet-dataclassification.css` and `leaflet-dataclassification-global.js`). **Make sure to use the global build of the plugin.** `leaflet-dataclassification-global.js` reads Leaflet from the global `L` and adds `L.DataClassification` to it. Load it after Leaflet 1.9's `leaflet.js`. Use the factory `L.dataClassification`, which is only added on Leaflet 1.x. You can also link them through CDN and GitHub Pages (not recommended for use in a production/live environment):
 ``` html
 <!-- Leaflet v1.9.4 -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<!-- plugin dependencies -->
-<script src="https://balladaniel.github.io/leaflet-dataclassification/lib/simple-statistics.min.js"></script>	<!-- simple-statistics/simple-statistics -->
-<script src="https://balladaniel.github.io/leaflet-dataclassification/lib/chroma.min.cjs"></script>				<!-- gka/chroma.js -->
-<script src="https://balladaniel.github.io/leaflet-dataclassification/lib/leaflet-hatchclass.js"></script> 		<!-- samanbey/leaflet-hatchclass -->
-<!-- leaflet-dataclassification -->
-<link rel="stylesheet" href="https://balladaniel.github.io/leaflet-dataclassification/leaflet-dataclassification.css" />
-<script src="https://balladaniel.github.io/leaflet-dataclassification/leaflet-dataclassification.js"></script>
-```
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 
-## Usage example
-``` javascript
-const layer = L.dataClassification(data, {
-    // required:
-    mode: 'quantile',
-    classes: 4,
-    field: 'population',
-    // optional:					
-    pointMode: 'size',
-    pointSize: {min: 2, max: 10},
-    pointShape: 'square',
-    lineMode: 'width',
-    lineWidth: {min: 1, max: 15},
-    polygonMode: 'color',
-    polygonHatch: {
-        strokeColors: ['lightgreen', '#fff8b5'], 
-        strokeWidth: {min: -1, max: 13},
-        distinctionMode: 'both',
-        angle: 45,
-        alternateAngle: 45
-    },
-    colorRamp: 'OrRd',
-    colorCustom: ['rgba(210,255,178,1)', '#fec44f', 'f95f0eff'],  // if specified, overrides colorRamp!
-    noDataColor: '#101010',
-    noDataIgnore: false,
-    reverseColorRamp: false,
-    middlePointValue: 0,
-    classRounding: 2,
-    normalizeByField: 'areakm2',
-    legendTitle: 'Density (pop/km²)',
-    legendFooter: '(additional info in footer)',
-    legendPosition: 'bottomleft',
-    legendRowGap: 5,
-    legendAscending: false,	
-    legendTemplate: {
-        highest: '{low} and above [{count}]',
-        middle: '{low} – {high} [{count}]',
-        lowest: 'below {high} [{count}]',
-        nodata: 'No data [{count}]'
-    },
-    unitModifier: {action: 'divide', by: 1000},
-    style: {
-        fillColor: 'purple',    // marker fill color in point/size mode
-        radius: 8,              // marker shape radius (size) in point/color mode,
-        fillOpacity: 0.7,       // polygon fill opacity in polygon modes
-        color: '#aabbcc',       // line stroke color in line/width mode, polygon outline stroke color in polygon modes
-        weight: 5,              // line stroke weight in line/color mode, polygon outline stroke weight in polygon modes
-    }
-}.addTo(map);
+<!-- leaflet-dataclassification plugin (GLOBAL for Leaflet 1.9!) -->	
+<link rel="stylesheet" href="https://balladaniel.github.io/leaflet-dataclassification/dist/leaflet-dataclassification.css" />
+<script src="https://balladaniel.github.io/leaflet-dataclassification/dist/leaflet-dataclassification-global.js"></script>
+
+<script>
+    const layer = L.dataClassification(d, {
+        mode: 'quantile',
+        classes: 4,
+        field: 'population',
+        ...
+    }).addTo(map);
+</script>
 ```
 
 ## API Reference
+### new DataClassification(data, options)
+Creates a layer from GeoJSON data (`data`). For `options`, define an object containing the properties/options you'd like to set (in addition to the standard L.geoJSON options).
 
 ### Required options 
 - `mode <string>`: ['jenks'|'quantile'|'equalinterval'|'logarithmic'|'stddeviation'|'manual'] Classification method: natural break (Jenks), equal count (quantile), equal interval, logarithmic scale, standard deviation, manual. When using standard deviation, option `classes` is ignored. When using manual (which partially defeats the purpose of this plugin), option `classes` must be an array of class boundary values! Some aliases for the methods are also accepted (see [here](https://github.com/balladaniel/leaflet-dataclassification/releases/tag/v1.7)).
 - `classes <integer|array<integer>>`: desired number of classes (min: 3; max: 10 or featurecount, whichever is lower. If higher, reverts back to the max of 10.). If `mode` is manual, this must be an array of numbers (for example [0, 150, 200] would yield the following three classes: below 150, 150-200, above 200). 
 - `field <string>`: target attribute field name to base classification on. Case-sensitive!
 
-### Additional options (in addition to the standard L.geoJSON options)
+### Additional options
 #### Symbology: Specific for Point features
 - `pointMode <string>`: ['color'|'size'] Fill "color" or "size" (default: 'color')
 - `pointSize <object>`: when pointMode: "size", define min/max point circle radius 
@@ -217,6 +200,64 @@ Symbol distinction types, when using a hatch pattern fill, from left to right: `
 ![Screenshot of different hatch fill pattern modes (distinctionMode option). Samples.](screenshots_hatchfill.png)
 
 Hatch fill patterns provided by [leaflet-hatchclass](https://github.com/samanbey/leaflet-hatchclass). (Gede, M.: Hatch Fill on Webmaps – to Do or Not to Do, and How to Do, Abstr. Int. Cartogr. Assoc., 5, 48, https://doi.org/10.5194/ica-abs-5-48-2022, 2022.)
+
+## Config reference with all options
+``` javascript
+const layer = L.dataClassification(data, {
+    // required:
+    mode: 'quantile',
+    classes: 4,
+    field: 'population',
+    // optional:
+    // point-specific options:
+    pointMode: 'size',
+    pointSize: {min: 2, max: 10},
+    pointShape: 'square',
+    // line-specific options:
+    lineMode: 'width',
+    lineWidth: {min: 1, max: 15},
+    // polygon-specific options:
+    polygonMode: 'color',
+    polygonHatch: {
+        strokeColors: ['lightgreen', '#fff8b5'], 
+        strokeWidth: {min: -1, max: 13},
+        distinctionMode: 'both',
+        angle: 45,
+        alternateAngle: 45
+    },
+    // symbology:
+    colorRamp: 'OrRd',
+    colorCustom: ['rgba(210,255,178,1)', '#fec44f', 'f95f0eff'],  // if specified, overrides colorRamp!
+    noDataColor: '#101010',
+    noDataIgnore: false,
+    reverseColorRamp: false,
+    // classification/normalization:
+    middlePointValue: 0,
+    classRounding: 2,
+    normalizeByField: 'areakm2',
+    // legend:
+    legendTitle: 'Density (pop/km²)',
+    legendFooter: '(additional info in footer)',
+    legendPosition: 'bottomleft',
+    legendRowGap: 5,
+    legendAscending: false,	
+    legendTemplate: {
+        highest: '{low} and above [{count}]',
+        middle: '{low} – {high} [{count}]',
+        lowest: 'below {high} [{count}]',
+        nodata: 'No data [{count}]'
+    },
+    unitModifier: {action: 'divide', by: 1000},
+    // styling of features with static parameters that are not dynamically handled by the plugin
+    style: {
+        fillColor: 'purple',    // marker fill color in point/size mode
+        radius: 8,              // marker shape radius (size) in point/color mode,
+        fillOpacity: 0.7,       // polygon fill opacity in polygon modes
+        color: '#aabbcc',       // line stroke color in line/width mode, polygon outline stroke color in polygon modes
+        weight: 5,              // line stroke weight in line/color mode, polygon outline stroke weight in polygon modes
+    }
+}.addTo(map);
+```
 
 ## How to cite
 If you happen to use the plugin in connection with a scientific publication, please refer to: 
