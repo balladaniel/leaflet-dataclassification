@@ -6,15 +6,15 @@ Classifies quantitative data from attributes, styles the features appropriately 
 
 Aims to simplify data visualization and creation of elegant thematic web maps with Leaflet using GeoJSON data, with a more traditional approach of thematic cartography. Although tutorials for defining style functions (to retrieve class colors through pre-defined conditional statements) and basic legend creation exist for Leaflet, those are static (are only created for a specific dataset) and might require using GIS software beforehand to classify and style the dataset properly (to get class boundaries and exact colors), in order to have a visualization that gets the message through. This customizable plugin automates all this and can easily be used for any dataset with quantitative data. As it extends L.GeoJSON, you can have multiple layers of this (with a matched legend for each) to create a more complex data visualization.
 
-**Version 1.7 now supports both [Leaflet 2.0](https://github.com/Leaflet/Leaflet/releases/tag/v2.0.0-beta.5) and Leaflet 1.9.4, in a global script environment only. See usage below.**
+**Supports both [Leaflet 2.0](https://github.com/Leaflet/Leaflet/releases/tag/v2.0.0-beta.5) and Leaflet 1.9.4. See usage below.**
 
 ![Screenshot of example maps created with the plugin. Samples.](screenshots.png)
 
 ## Features
 - Classification and styling of:
-    - Point features based on color and size (graduated symbol sizes)
-    - Line features based on line color and width (graduated line widths)
-    - Polygon features based on fill color (choropleth map) and hatch fill pattern (thanks to [leaflet-hatchclass](https://github.com/samanbey/leaflet-hatchclass))
+    - Points, based on color and size (graduated symbol sizes)
+    - Lines, based on line color and width (graduated line widths)
+    - Polygons, based on fill color (choropleth) and hatch fill patterns (thanks to [leaflet-hatchclass](https://github.com/samanbey/leaflet-hatchclass))
 - Supported classification methods (mostly thanks to [simple-statistics.js](https://github.com/simple-statistics/simple-statistics)):
     - natural breaks (Jenks)
     - quantile (equal count)
@@ -22,32 +22,35 @@ Aims to simplify data visualization and creation of elegant thematic web maps wi
     - standard deviation
     - logarithmic scale
     - manual
-- Supports ColorBrewer2 color ramps and custom color ramps (thanks to [chroma.js](https://github.com/gka/chroma.js))
-- Various SVG shapes/symbols for Point features
-- For size/width based symbology, min and max values can be adjusted to create a telling visualization with distinguishable classes
-- Normalization by another attribute field
-- Rounding of class boundary values to *n* decimals or up/down to the nearest 10, 100, 1000 etc. numbers
-- Handling of null/nodata feature attributes
-- Legend generation with options for:
-    - class order (ascending/descending)
-    - legend header (title), footer
+- Color schemes: ColorBrewer2 schemes and custom color ramps (thanks to [chroma.js](https://github.com/gka/chroma.js))
+- Various SVG shapes and symbols for Point features
+- For graduated symbol sizes and line widths, adjustable min and max values
+- On-the-fly normalization by another attribute field, before classification
+- Class boundary value rounding to *n* decimals, or up/down to the nearest 10, 100, 1000, etc.
+- Proper handling of missing (null/nodata) feature attribute values
+- Automatic legend generation, with options for:
+    - ascending or descending class order
+    - custom legend header (title) and footer
     - custom HTML templating of legend rows, including the display of feature counts in classes
-    - modifying class boundary values in legend by dividing/multiplying by a number (to easily change unit of measurement from m to km for example)
+    - quick unit conversion, modifying displayed class boundary values, through division or multiplication (e.g., to easily change the unit of measurement from m to km)
     - positioning (L.control options)
-    - row gap adjustments
+    - row spacing adjustments
 
 ## Demos (Examples)
-For working examples, please see the [Examples](https://github.com/balladaniel/leaflet-dataclassification/tree/main/examples) folder. The examples use Leaflet v2.0.0-beta.5, while the same examples using Leaflet v1.9.4 can be found in the [Leaflet_v1](https://github.com/balladaniel/leaflet-dataclassification/tree/main/examples/leaflet_v1) subfolder.
-- [A combined map with three layers (points, lines and polygons)](https://balladaniel.github.io/leaflet-dataclassification/examples/combined.html)
-- [Points - 92 points, distinguished by symbol color](https://balladaniel.github.io/leaflet-dataclassification/examples/points_c.html)
-- [Points - 471 points, distinguished by symbol size, with diamond-shaped symbols)](https://balladaniel.github.io/leaflet-dataclassification/examples/points_s.html)
-- [Lines - 4879 lines, distinguished by line symbol color](https://balladaniel.github.io/leaflet-dataclassification/examples/lines_c.html)
-- [Lines - 109 lines, distinguished by line symbol width](https://balladaniel.github.io/leaflet-dataclassification/examples/lines_w.html)
-- [Polygons - 16 polygons, distinguished by fill color](https://balladaniel.github.io/leaflet-dataclassification/examples/polygons_c.html)
-- [Polygons - 3220 polygons, distinguished by fill color](https://balladaniel.github.io/leaflet-dataclassification/examples/polygons_c2.html)
-- [Polygons - 334 polygons, distinguished by hatch pattern fills, using both hatch width and hatch angle as distinction between classes, simultaneously](https://balladaniel.github.io/leaflet-dataclassification/examples/polygons_h.html)
+For working examples, please see the [./examples](https://github.com/balladaniel/leaflet-dataclassification/tree/main/examples) folder. The examples use Leaflet v2.0.0-beta.5. For examples using Leaflet v1.9.4, the same examples can be found in the [Leaflet_v1](https://github.com/balladaniel/leaflet-dataclassification/tree/main/examples/leaflet_v1) subfolder.
 
-All features in the examples maps listed here have bound tooltips (a default Leaflet feature) for easier check of attribute values.
+All features in the examples maps listed here have bound tooltips (a default Leaflet feature) for easier check of represented attribute values.
+
+| Feature Type(s) | Count | Mapping Technique | Applied Visual Variable | Example |
+|-------------|-------------|-------------|-------------|-------------|
+| Points, lines, polygons | 52+50+91 | Multi-layered | Color (polygons), size (points, lines) | [combined.html](https://balladaniel.github.io/leaflet-dataclassification/examples/combined.html)  |
+| Points | 92 | Graduated symbols | Color | [points_c.html](https://balladaniel.github.io/leaflet-dataclassification/examples/points_c.html) | 
+| Points | 471 | Graduated symbols | Size (symbol size) | [points_s.html](https://balladaniel.github.io/leaflet-dataclassification/examples/points_s.html) |
+| Lines | 4879 | Graduated symbols | Color | [lines_c.html](https://balladaniel.github.io/leaflet-dataclassification/examples/lines_c.html)  |
+| Lines | 109 | Graduated symbols | Size (line width) | [lines_w.html](https://balladaniel.github.io/leaflet-dataclassification/examples/lines_w.html)  |
+| Polygons | 16 | Choropleth | Color | [polygons_c.html](https://balladaniel.github.io/leaflet-dataclassification/examples/polygons_c.html)  |
+| Polygons | 3220 | Choropleth  | Color |  [polygons_c2.html](https://balladaniel.github.io/leaflet-dataclassification/examples/polygons_c2.html)  |
+| Polygons | 334 | Hatched fill pattern | Texture (width and angle of hatches) | [polygons_h.html](https://balladaniel.github.io/leaflet-dataclassification/examples/polygons_h.html) |
 
 ## Requirements
 - [Leaflet](https://github.com/Leaflet/Leaflet) (tested with v2.0.0-beta.5 global and v1.9.4)
