@@ -1,6 +1,6 @@
 {
   "name": "leaflet_dataclassification",
-  "version": "1.7.1",
+  "version": "2.0.0",
   "description": "Single-step data classification, symbology and legend creation for GeoJSON data powered, Leaflet-based thematic maps",
   "keywords": [
     "thematic",
