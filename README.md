@@ -57,7 +57,9 @@ All features in the examples maps listed here have bound tooltips (a default Lea
 | Polygons | 334 | Hatched fill pattern | Texture (width and angle of hatches) | [polygons_h.html](https://balladaniel.github.io/leaflet-dataclassification/examples/polygons_h.html) |
 
 ## Usage
-The plugin aims to maintain compatibility with both Leaflet 2.0 and 1.9. Since the modernization brought by Leaflet 2.0, the plugin now has a separate ES module build and a global build, the latter of which reads Leaflet from the global `L` and adds the `L.DataClassification` class to it. Factory `L.dataClassification` is only added on Leaflet 1.x. This somewhat complicates usage documentation, covering multiple scenarios. Tested with Leaflet v2.0.0-beta.5 and v1.9.4.
+The plugin aims to maintain compatibility with both Leaflet 2.0 and 1.9. Since the modernization brought by Leaflet 2.0, the plugin now has a separate ES module build and a global build, the latter of which reads Leaflet from the global `L` and adds the `L.DataClassification` class to it. Factory `L.dataClassification` is only added on Leaflet 1.x. This somewhat complicates usage documentation, covering multiple scenarios. ES module rewrite happened with plugin version 2.0 - see the [Release page](https://github.com/balladaniel/leaflet-dataclassification/releases/tag/v2.0) for a short migration guide.
+
+Tested with Leaflet v2.0.0-beta.5 and v1.9.4.
 
 ### Leaflet 2.0 + ES module build
 
