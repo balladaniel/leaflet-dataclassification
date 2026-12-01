@@ -2,7 +2,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5194/isprs--archives--XLVIII--4--W12--2024--3--2024-green)](https://doi.org/10.5194/isprs-archives-XLVIII-4-W12-2024-3-2024)
 
-Single-step data classification, symbology and legend creation for quantitative GeoJSON data powered, Leaflet-based thematic maps
+Single-step data classification, symbology and legend creation for quantitative GeoJSON data powered, Leaflet-based thematic maps.
 
 ![Screenshot of example maps created with the plugin. Samples.](screenshots.png)
 
@@ -59,7 +59,7 @@ The plugin aims to maintain compatibility with both Leaflet 2.0 and 1.9. Since t
 
 ### Leaflet 2.0 + ES module build
 
-Include Leaflet 2.0 (in an import map) and the stylesheet of the plugin (`leaflet-dataclassification.css`). In your `module` type script, import the `DataClassification` class of the plugin's ES build, plus import parts of Leaflet you need. You can also link them through CDN and GitHub Pages (not recommended for use in a production/live environment):
+Include Leaflet 2.0 (in an import map) and the stylesheet of the plugin (`leaflet-dataclassification.css`). In your `module` type script, import the `DataClassification` class of the plugin's ES build, plus import parts of Leaflet you need.
 ``` html
 <!-- leaflet v2 with an import map -->	
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.css" />
@@ -105,7 +105,7 @@ Leaflet 2.0 does not have factory functions, so if you load Leaflet 2.0's global
 
 ### Leaflet 1.9.4 + plain script (using the global `L`)
 
-Include Leaflet v1.9.4 and the plugin itself (`leaflet-dataclassification.css` and `leaflet-dataclassification-global.js`). **Make sure to use the global build of the plugin.** `leaflet-dataclassification-global.js` reads Leaflet from the global `L` and adds `L.DataClassification` to it. Load it after Leaflet 1.9's `leaflet.js`. Use the factory `L.dataClassification`, which is only added on Leaflet 1.x. You can also link them through CDN and GitHub Pages (not recommended for use in a production/live environment):
+Include Leaflet v1.9.4 and the plugin itself: `leaflet-dataclassification.css`, `leaflet-dataclassification-global.js`. **Make sure to use the global build of the plugin.** `leaflet-dataclassification-global.js` reads Leaflet from the global `L` and adds `L.DataClassification` to it. Load it after Leaflet 1.9's `leaflet.js`. Use the factory `L.dataClassification`, which is only added on Leaflet 1.x.
 ``` html
 <!-- Leaflet v1.9.4 -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
