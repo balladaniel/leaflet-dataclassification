@@ -84,6 +84,7 @@
 			};
 			// map div object, main Leaflet object:
 			var map = new LeafletMap('map', {layers: [cartodb_voyager]}); 
+			//window.map = map; // if you want to test layer lifecycle by removing `layer.remove()` and then readding with `layer.addTo(map)`, attach `map` to `window` - otherwise variables stay within ES module scope
 			map.attributionControl.setPrefix('<a href="https://leafletjs.com" title="A JavaScript library for interactive maps">Leaflet ' + Lversion + '</a>');
 			// create a 'front' pane, so that the overlay data layers appear in front of the polygon layer (this is only specific to multi-layered maps)
 			map.createPane('front');

@@ -63,7 +63,7 @@ Tested with Leaflet v2.0.0-beta.5 and v1.9.4.
 
 ### Node.js / npm
 
-Install with `npm install leaflet-dataclassification`. TypeScript types are included (for Leaflet 2.0). Leaflet is a peer dependency.
+If you build your app with a bundler, install with `npm install leaflet-dataclassification`. TypeScript types are included (for Leaflet 2.0). Leaflet is a peer dependency.
 
 ``` js
 import {DataClassification} from 'leaflet-dataclassification';
