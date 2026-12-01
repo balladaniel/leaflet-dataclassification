@@ -6,7 +6,7 @@ Single-step data classification, symbology and legend creation for quantitative 
 
 ![Screenshot of example maps created with the plugin. Samples.](screenshots.png)
 
-Classifies quantitative data from attributes, styles the features appropriately and also creates a clean, simple and appealing legend depicting the value classes and their associated symbols, all combined in a single step. Classifying point features can be done based on symbol color and size, line features based on color and width, polygon features based on fill color (for choropleth maps) and fill pattern (hatch fill). Extends the L.geoJSON layer.
+Classifies quantitative data from attributes, styles the features appropriately and also creates a clean, simple and appealing legend depicting the value classes and their associated symbols, all combined in a single step. Classifying point features can be done based on symbol color and size, line features based on color and width, polygon features based on fill color (for choropleth maps) and fill pattern (hatch fill). Extends the L.geoJSON class.
 
 Aims to simplify data visualization and creation of elegant thematic web maps with Leaflet using GeoJSON data, with a more traditional approach of thematic cartography. Although tutorials for defining style functions (to retrieve class colors through pre-defined conditional statements) and basic legend creation exist for Leaflet, those are static (are only created for a specific dataset) and might require using GIS software beforehand to classify and style the dataset properly (to get class boundaries and exact colors), in order to have a visualization that gets the message through. This customizable plugin automates all this and can easily be used for any dataset with quantitative data. As it extends L.GeoJSON, you can have multiple layers of this (with a matched legend for each) to create a more complex data visualization.
 
@@ -137,7 +137,7 @@ Creates a layer from GeoJSON data (`data`). For `options`, define an object cont
 ### Additional options
 #### Symbology: Specific for Point features
 - `pointMode <string>`: ['color'|'size'] Fill "color" or "size" (default: 'color')
-- `pointSize <object>`: when pointMode: "size", define min/max point circle radius 
+- `pointSize <object>`: when pointMode: "size", define min/max point circle radius in this object
     - `min <float>`: symbol size for the lowest class. (default: 2)
     - `max <float>`: symbol size for the highest class. (default: 10)
 - `pointShape <string>`: ['circle'|'square'|'diamond'] Shape of point symbols: 'circle', 'square', 'diamond' (default: 'circle')
@@ -146,7 +146,7 @@ Creates a layer from GeoJSON data (`data`). For `options`, define an object cont
     - `radius <float>`: marker shape radius (size), use only in color mode (default: 8, max: 10-12)
 #### Symbology: Specific for Line features
 - `lineMode <string>`: ['color'|'width'] Stroke "color" or "width" (default: 'color')
-- `lineWidth <object>`: when lineMode: "width", define min/max stroke width as object
+- `lineWidth <object>`: when lineMode: "width", define min/max stroke width in this object
     - `min <float>`: symbol size for the lowest class. (default: 3)
     - `max <float>`: symbol size for the highest class. (default: 15)
 - `style <object>`: custom styling
@@ -154,7 +154,7 @@ Creates a layer from GeoJSON data (`data`). For `options`, define an object cont
     - `weight <float>`: line stroke weight, use only in color mode (default: 3, the L.path default)
 #### Symbology: Specific for Polygon features
 - `polygonMode <string>`: ['color'|'hatch'] Fill "color" or "hatch" (default: 'color')
-- `polygonHatch <object>`: when polygonMode: "hatch", customize hatch fill pattern
+- `polygonHatch <object>`: when polygonMode: "hatch", customize hatch fill pattern in this object
     - `distinctionMode <string>`: ['width'|'angle'|'both'] Symbol distinction type between classes (default: 'both')
     - `strokeColors <array<string>>`: two stroke colors (default: ['darkred', 'none'])
     - `strokeWidth <object>`: stroke widths to gradually alternate between for symbols, when distinctionMode: 'width' or 'both'.
@@ -201,67 +201,12 @@ Symbol distinction types, when using a hatch pattern fill, from left to right: `
 
 Hatch fill patterns provided by [leaflet-hatchclass](https://github.com/samanbey/leaflet-hatchclass). (Gede, M.: Hatch Fill on Webmaps – to Do or Not to Do, and How to Do, Abstr. Int. Cartogr. Assoc., 5, 48, https://doi.org/10.5194/ica-abs-5-48-2022, 2022.)
 
-## Config reference with all options
-``` javascript
-const layer = L.dataClassification(data, {
-    // required:
-    mode: 'quantile',
-    classes: 4,
-    field: 'population',
-    // optional:
-    // point-specific options:
-    pointMode: 'size',
-    pointSize: {min: 2, max: 10},
-    pointShape: 'square',
-    // line-specific options:
-    lineMode: 'width',
-    lineWidth: {min: 1, max: 15},
-    // polygon-specific options:
-    polygonMode: 'color',
-    polygonHatch: {
-        strokeColors: ['lightgreen', '#fff8b5'], 
-        strokeWidth: {min: -1, max: 13},
-        distinctionMode: 'both',
-        angle: 45,
-        alternateAngle: 45
-    },
-    // symbology:
-    colorRamp: 'OrRd',
-    colorCustom: ['rgba(210,255,178,1)', '#fec44f', 'f95f0eff'],  // if specified, overrides colorRamp!
-    noDataColor: '#101010',
-    noDataIgnore: false,
-    reverseColorRamp: false,
-    // classification/normalization:
-    middlePointValue: 0,
-    classRounding: 2,
-    normalizeByField: 'areakm2',
-    // legend:
-    legendTitle: 'Density (pop/km²)',
-    legendFooter: '(additional info in footer)',
-    legendPosition: 'bottomleft',
-    legendRowGap: 5,
-    legendAscending: false,	
-    legendTemplate: {
-        highest: '{low} and above [{count}]',
-        middle: '{low} – {high} [{count}]',
-        lowest: 'below {high} [{count}]',
-        nodata: 'No data [{count}]'
-    },
-    unitModifier: {action: 'divide', by: 1000},
-    // styling of features with static parameters that are not dynamically handled by the plugin
-    style: {
-        fillColor: 'purple',    // marker fill color in point/size mode
-        radius: 8,              // marker shape radius (size) in point/color mode,
-        fillOpacity: 0.7,       // polygon fill opacity in polygon modes
-        color: '#aabbcc',       // line stroke color in line/width mode, polygon outline stroke color in polygon modes
-        weight: 5,              // line stroke weight in line/color mode, polygon outline stroke weight in polygon modes
-    }
-}.addTo(map);
-```
-
 ## How to cite
 If you happen to use the plugin in connection with a scientific publication, please refer to: 
 
 **Balla, D. and Gede, M.: Beautiful thematic maps in Leaflet with automatic data classification, Int. Arch. Photogramm. Remote Sens. Spatial Inf. Sci., XLVIII-4/W12-2024, 3–10, https://doi.org/10.5194/isprs-archives-XLVIII-4-W12-2024-3-2024, 2024.**
 
 The publication gives an overview of features offered (and not offered) by Leaflet specifically for creating thematic maps and it also includes a basic performance assessment of the plugin.
+
+## NOTE ABOUT FILES IN REPOSITORY ROOT
+⚠️ **For new projects, _DO NOT USE the LEGACY v1.7.1 `leaflet-dataclassification.js/d.ts/css` files in the ROOT of this repository_. They are only retained for a transitional period, to avoid breaking existing pages that link directly to them and to give a bit of time for plugin users to either migrate to plugin v2 or keep using v1.7.1 by changing their script inclusion URLs away from this repository.**
