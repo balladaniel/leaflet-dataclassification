@@ -57,9 +57,24 @@ All features in the examples maps listed here have bound tooltips (a default Lea
 | Polygons | 334 | Hatched fill pattern | Texture (width and angle of hatches) | [polygons_h.html](https://balladaniel.github.io/leaflet-dataclassification/examples/polygons_h.html) |
 
 ## Usage
-The plugin aims to maintain compatibility with both Leaflet 2.0 and 1.9. Since the modernization brought by Leaflet 2.0, the plugin now has a separate ES module build and a global build, the latter of which reads Leaflet from the global `L` and adds the `L.DataClassification` class to it. Factory `L.dataClassification` is only added on Leaflet 1.x. This somewhat complicates usage documentation, covering multiple scenarios. ES module rewrite happened with plugin version 2.0 - see the [Release page](https://github.com/balladaniel/leaflet-dataclassification/releases/tag/v2.0) for a short migration guide.
+The plugin aims to maintain compatibility with both Leaflet 2.0 and 1.9. Since the modernization brought by Leaflet 2.0, the plugin now has a separate ES module build and a global build, the latter of which reads Leaflet from the global `L` and adds the `L.DataClassification` class to it. Factory `L.dataClassification` is only added on Leaflet 1.x. ES module rewrite happened with plugin version 2.0 - see the [Release page](https://github.com/balladaniel/leaflet-dataclassification/releases/tag/v2.0) for a short migration guide.
 
 Tested with Leaflet v2.0.0-beta.5 and v1.9.4.
+
+### Node.js / npm
+
+Install with `npm install leaflet-dataclassification`. TypeScript types are included (for Leaflet 2.0). Leaflet is a peer dependency.
+
+``` js
+import {DataClassification} from 'leaflet-dataclassification';
+
+const layer = new DataClassification(data, {
+    mode: 'quantile',
+    classes: 4,
+    field: 'population',
+    // ...
+}).addTo(map);
+```
 
 ### Leaflet 2.0 + ES module build
 
@@ -81,7 +96,7 @@ Include Leaflet 2.0 (in an import map) and the stylesheet of the plugin (`leafle
         mode: 'quantile',
         classes: 4,
         field: 'population',
-        ...
+        // ...
     }).addTo(map);
 </script>
 ```
@@ -102,7 +117,7 @@ Leaflet 2.0 does not have factory functions, so if you load Leaflet 2.0's global
         mode: 'quantile',
         classes: 4,
         field: 'population',
-        ...
+        // ...
     }).addTo(map);
 </script>
 ```
@@ -124,7 +139,7 @@ Include Leaflet v1.9.4 and the plugin itself: `leaflet-dataclassification.css`, 
         mode: 'quantile',
         classes: 4,
         field: 'population',
-        ...
+        // ...
     }).addTo(map);
 </script>
 ```

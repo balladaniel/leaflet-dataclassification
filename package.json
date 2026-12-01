@@ -1,5 +1,5 @@
 {
-  "name": "leaflet_dataclassification",
+  "name": "leaflet-dataclassification",
   "version": "2.0.0",
   "description": "Single-step data classification, symbology and legend creation for GeoJSON data powered, Leaflet-based thematic maps",
   "keywords": [
@@ -27,21 +27,23 @@
   "license": "MIT",
   "author": "Dániel Balla",
   "type": "module",
-  "main": "./src/leaflet-dataclassification.js",
-  "types": "./src/leaflet-dataclassification.d.ts",
-  "style": "./src/leaflet-dataclassification.css",
-  "directories": {
-    "example": "examples"
+  "files": ["src", "dist"],
+  "exports": {
+    ".": {
+      "types": "./dist/leaflet-dataclassification.d.ts",
+      "import": "./dist/leaflet-dataclassification.js"
+    },
+    "./global": "./dist/leaflet-dataclassification-global.js"
   },
+  "types": "./dist/leaflet-dataclassification.d.ts",
   "sideEffects": [
-    "./src/leaflet-dataclassification.css"
+    "./src/*.css"
   ],
   "peerDependencies": {
     "leaflet": "^1.9.0 || ^2.0.0-beta.5"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "rollup --config rollup.config.js && @powershell copy ./src/leaflet-dataclassification.css ./dist/"
+    "build": "rollup --config rollup.config.js && @powershell copy ./src/leaflet-dataclassification.css ./dist/ && @powershell copy ./src/leaflet-dataclassification.d.ts ./dist/"
   },
   "dependencies": {
     "chroma-js": "^3.3.0",
