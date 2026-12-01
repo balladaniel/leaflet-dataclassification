@@ -110,6 +110,17 @@ class DataClassification extends L.GeoJSON {
         this._noDataColor = '';
         this._attributeFieldExistsButAllFeaturesAreNull = true; // assume by default, this flag is used to handle the special case when all attributes are null in given field
 
+        console.warn(`LEGACY VERSION - leaflet-dataclassification v1.7.1
+
+LOADED DIRECTLY FROM 'https://balladaniel.github.io/leaflet-dataclassification/leaflet-dataclassification.js'
+
+Retained only to avoid breaking existing pages that directly load this file from the 'balladaniel/leaflet-dataclassification' GitHub repository. In the future, this and other files (.js, .css, .d.ts, 'lib/' folder) might be DELETED FROM THIS REPOSITORY without further notice.
+
+DO NOT USE THIS FILE FOR NEW PROJECTS. 
+- SERVE v1.7.1 LOCALLY (change script src URL to point somewhere else), OR: 
+- USE NPM PACKAGE 'leaflet-dataclassification' (v2.0+), OR: 
+- SEE 'dist/' FOR THE CURRENT VERSION AND THE REPOSITORY FOR MIGRATION.`)
+
         this._log('Plugin initialized...')
         this._log('Options:', this.options)
         this._field = this.options.field
