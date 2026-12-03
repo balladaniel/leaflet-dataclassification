@@ -28,8 +28,6 @@ export default [{
     input: './src/leaflet-dataclassification.js',
     output: [{
         file: './dist/leaflet-dataclassification.js',
-        //format: 'umd',
-        //name: 'leaflet-dataclassification',
 		...commonOptions
     }],
     external: ['leaflet']
