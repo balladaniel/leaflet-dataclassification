@@ -1,6 +1,6 @@
 import { nodeResolve } from '@rollup/plugin-node-resolve'; // needed for bundling dependencies
 import terser from '@rollup/plugin-terser';
-import pkg from './package.json' with {type: 'json'};
+import pkg from '../package.json' with {type: 'json'};
 
 const banner = `/* @preserve
  * Plugin 'leaflet-dataclassification' ${pkg.version}
