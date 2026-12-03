@@ -5,9 +5,17 @@
  *
  * MIT License
  * Copyright (c) 2022 Gede Mátyás
+ * 
+ * ----------------------------------------
+ * 
+ * MODIFIED FILE! THIS ONE IS DIFFERENT TO THE ORIGINAL ONE LOCATED AT https://github.com/samanbey/leaflet-hatchclass
+ * Changes: the function is no longer defined in the L namespace as `L.hatchClass`, rather it is exported as `hatchClassExport`.
+ * The modification was done make it compatible with the esm/rollup rework of `leaflet-dataclassification`, 
+ * in order to allow `leaflet-hatchclass` to be supplied with the bundled file, eliminating the requirement of a separate plain script import.
+ * In `leaflet-dataclassification`, this exact file is directly imported in source code and is bundled.
  */
  
-L.hatchClass = function(colors=['black', 'white'], strokeWidth=6, angle=45) {
+export function hatchClassExport(colors=['black', 'white'], strokeWidth=6, angle=45) {
 	// create an svg element for hatch definitions if there isn't one yet
 	let svgElem = document.querySelector('#svgforhatches');
 	if (!svgElem) {

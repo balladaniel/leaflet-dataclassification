@@ -39,9 +39,9 @@ keywords:
   - web cartography
   - open source
 license: MIT
-commit: 777511d743e3efc5bcfe3fc2d456e090d5567312
-version: 1.7.1
-date-released: '2026-11-19'
+commit: 292cd32d56b85f6996cc26b910a805251818388a
+version: 2.0.0
+date-released: '2026-12-03'
 preferred-citation:
   authors:
     - given-names: Dániel

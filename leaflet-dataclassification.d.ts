@@ -1,3 +1,13 @@
+/**
+ * LEGACY VERSION - leaflet-dataclassification v1.7.1
+ * 
+ * Retained only to avoid breaking existing pages that directly load this file from 
+ * the `balladaniel/leaflet-dataclassification` GitHub repository. In the future, this and 
+ * other files (.js, .css, .d.ts, `lib/` folder) might be DELETED FROM THIS REPOSITORY without further notice.
+ * 
+ * DO NOT USE FOR NEW PROJECTS. SEE `dist/` FOR THE CURRENT VERSION.
+ */
+
 // Type definitions for plugin leaflet-dataclassification (L.dataClassification).
 // Manually created.
 // https://github.com/balladaniel/leaflet-dataclassification/
