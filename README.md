@@ -1,7 +1,7 @@
 # leaflet-dataclassification
 
 [![npm version](https://img.shields.io/npm/v/leaflet-dataclassification)](https://www.npmjs.com/package/leaflet-dataclassification)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat)](LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat)](LICENSE.md)
 [![DOI](https://img.shields.io/badge/DOI-10.5194/isprs--archives--XLVIII--4--W12--2024--3--2024-green)](https://doi.org/10.5194/isprs-archives-XLVIII-4-W12-2024-3-2024)
 
 Single-step data classification, symbology and legend creation for quantitative GeoJSON data powered, Leaflet-based thematic maps.
