@@ -27,7 +27,7 @@
   "license": "MIT",
   "author": "Dániel Balla",
   "type": "module",
-  "files": ["src", "dist"],
+  "files": ["src", "dist", "CITATION.cff"],
   "exports": {
     ".": {
       "types": "./dist/leaflet-dataclassification.d.ts",
