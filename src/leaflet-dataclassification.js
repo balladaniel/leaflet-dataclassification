@@ -22,7 +22,7 @@ import {
     quantile as ss_quantile
 } from 'simple-statistics';
 import chroma from 'chroma-js';
-import {hatchClassExport} from '../lib/leaflet-hatchclass.js';
+import {hatchClassExport} from './leaflet-hatchclass.js';
 
 var hatchClass = hatchClassExport;
 

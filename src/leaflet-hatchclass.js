@@ -8,10 +8,11 @@
  * 
  * ----------------------------------------
  * 
- * MODIFIED FILE! THIS ONE IS DIFFERENT TO THE OFFICIAL ONE AT https://github.com/samanbey/leaflet-hatchclass
- * Modification: the function is no longer defined in the L namespace as `L.hatchClass`, rather it is exported as `hatchClassExport`.
- * The modification was done make it compatible with the esm/rollup rework of `leaflet-dataclassification`, in order to allow `leaflet-hatchclass` to be supplied with the bundled file, eliminating the requirement of a separate plain script import.
- * This file is imported directly on build. 
+ * MODIFIED FILE! THIS ONE IS DIFFERENT TO THE ORIGINAL ONE LOCATED AT https://github.com/samanbey/leaflet-hatchclass
+ * Changes: the function is no longer defined in the L namespace as `L.hatchClass`, rather it is exported as `hatchClassExport`.
+ * The modification was done make it compatible with the esm/rollup rework of `leaflet-dataclassification`, 
+ * in order to allow `leaflet-hatchclass` to be supplied with the bundled file, eliminating the requirement of a separate plain script import.
+ * In `leaflet-dataclassification`, this exact file is directly imported in source code and is bundled.
  */
  
 export function hatchClassExport(colors=['black', 'white'], strokeWidth=6, angle=45) {
