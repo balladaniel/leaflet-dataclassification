@@ -1,6 +1,6 @@
 {
   "name": "leaflet-dataclassification",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Single-step data classification, symbology and legend creation for GeoJSON data powered, Leaflet-based thematic maps",
   "keywords": [
     "thematic",
@@ -27,7 +27,11 @@
   "license": "MIT",
   "author": "Dániel Balla",
   "type": "module",
-  "files": ["src", "dist", "CITATION.cff"],
+  "files": [
+    "src",
+    "dist",
+    "CITATION.cff"
+  ],
   "exports": {
     ".": {
       "types": "./dist/leaflet-dataclassification.d.ts",
