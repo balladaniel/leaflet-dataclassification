@@ -57,11 +57,13 @@ All features in the examples maps listed here have bound tooltips (a default Lea
 | Polygons | 334 | Hatched fill pattern | Texture (width and angle of hatches) | [polygons_h.html](https://balladaniel.github.io/leaflet-dataclassification/examples/polygons_h.html) |
 
 ## Usage
-The plugin aims to maintain compatibility with both Leaflet 2.0 and 1.9. Since the modernization brought by Leaflet 2.0, the plugin now has a separate ES module build and a global build, the latter of which reads Leaflet from the global `L` and adds the `L.DataClassification` class to it. Factory `L.dataClassification` is only added on Leaflet 1.x. ES module rewrite happened with plugin version 2.0 - see the [Release page](https://github.com/balladaniel/leaflet-dataclassification/releases/tag/v2.0) for a short migration guide.
+Load the stylesheet (`dist/leaflet-dataclassification.css`) and the plugin itself (`dist/leaflet-dataclassification.js` or `dist/leaflet-dataclassification-global.js`) using the appropriate method for your environment, described below. TypeScript types for Leaflet 2.0 are provided in file `dist/leaflet-dataclassification.d.ts`.
 
 Tested with Leaflet v2.0.0-beta.6 and v1.9.4.
 
-### Node.js / npm
+The plugin maintains compatibility with both Leaflet 2.0 and 1.9. Since the modernization brought by Leaflet 2.0, starting with plugin version 2.0, there are 2 separate builds: ES module and a global build, the latter of which reads Leaflet from the global `L` and adds the `L.DataClassification` class to it. Factory `L.dataClassification` is only added on Leaflet 1.x. If you currently use plugin version 1.7.1, see [this release page](https://github.com/balladaniel/leaflet-dataclassification/releases/tag/v2.0) for a short migration guide.
+
+### Bundlers (npm)
 
 If you build your app with a bundler, install with `npm install leaflet-dataclassification`. TypeScript types are included (for Leaflet 2.0). Leaflet is a peer dependency.
 
@@ -72,15 +74,15 @@ const layer = new DataClassification(data, {
     mode: 'quantile',
     classes: 4,
     field: 'population',
-    // ...
+    // options ...
 }).addTo(map);
 ```
 
 ### Leaflet 2.0 + ES module build
 
-Include Leaflet 2.0 (in an import map) and the stylesheet of the plugin (`leaflet-dataclassification.css`). In your `module` type script, import the `DataClassification` class of the plugin's ES build, plus import parts of Leaflet you need.
+Include Leaflet 2.0 (e.g. in an import map) and the stylesheet of the plugin (`leaflet-dataclassification.css`). In your `module` type script, import the `DataClassification` class of the plugin's ES build, besides other parts of Leaflet you need.
 ``` html
-<!-- leaflet v2 with an import map -->	
+<!-- leaflet 2.0 with an import map -->	
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css" />
 <script type="importmap">
     {"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js"}}
@@ -96,7 +98,7 @@ Include Leaflet 2.0 (in an import map) and the stylesheet of the plugin (`leafle
         mode: 'quantile',
         classes: 4,
         field: 'population',
-        // ...
+        // options ...
     }).addTo(map);
 </script>
 ```
@@ -105,7 +107,7 @@ Include Leaflet 2.0 (in an import map) and the stylesheet of the plugin (`leafle
 
 Leaflet 2.0 does not have factory functions, so if you load Leaflet 2.0's global `leaflet-global.js`, also load the plugin's global build `leaflet-dataclassification-global.js`. In this case use `new L.DataClassification(data, options)`.
 ``` html
-<!-- leaflet v2 GLOBAL -->	
+<!-- leaflet 2.0 GLOBAL -->	
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css" />
 <script src="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet-global.js"></script>
 <!-- leaflet-dataclassification GLOBAL -->	
@@ -117,7 +119,7 @@ Leaflet 2.0 does not have factory functions, so if you load Leaflet 2.0's global
         mode: 'quantile',
         classes: 4,
         field: 'population',
-        // ...
+        // options ...
     }).addTo(map);
 </script>
 ```
@@ -135,7 +137,7 @@ Include Leaflet v1.9.4 and the plugin itself: `leaflet-dataclassification.css`, 
 <script src="https://cdn.jsdelivr.net/npm/leaflet-dataclassification@2.0.1/dist/leaflet-dataclassification-global.js"></script>
 
 <script>
-    const layer = L.dataClassification(d, {
+    const layer = L.dataClassification(data, {
         mode: 'quantile',
         classes: 4,
         field: 'population',
