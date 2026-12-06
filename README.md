@@ -12,7 +12,7 @@ Classifies quantitative data from attributes, styles the features appropriately 
 
 Aims to simplify data visualization and creation of elegant thematic web maps with Leaflet using GeoJSON data, with a more traditional approach of thematic cartography. Although tutorials exist for defining style functions (using predefined conditional statements to retrieve class colors) and creating a basic legend for Leaflet, most approaches are static and tailored for a specific dataset. Furthermore, they might require prior classification and styling in GIS software to produce meaningful, effective cartographic visualizations that get the message through. This customizable plugin automates all this and can easily be used for any dataset with quantitative data. As it extends L.GeoJSON, you can have multiple layers of this, with a matched legend for each, to create a more complex, multi-layered data visualization.
 
-**Works with both [Leaflet 2.0](https://github.com/Leaflet/Leaflet/releases/tag/v2.0.0-beta.5) and Leaflet 1.9.4. See usage below.**
+**Works with both [Leaflet 2.0](https://github.com/Leaflet/Leaflet/releases/tag/v2.0.0-beta.6) and Leaflet 1.9.4. See usage below.**
 
 ## Features
 - Classification and styling of:
@@ -41,7 +41,7 @@ Aims to simplify data visualization and creation of elegant thematic web maps wi
     - row spacing adjustments
 
 ## Demos (Examples)
-For working examples, please see the [./examples](https://github.com/balladaniel/leaflet-dataclassification/tree/main/examples) folder. The examples use Leaflet v2.0.0-beta.5. For examples using Leaflet v1.9.4, the same examples can be found in the [Leaflet_v1](https://github.com/balladaniel/leaflet-dataclassification/tree/main/examples/leaflet_v1) subfolder.
+For working examples, please see the [./examples](https://github.com/balladaniel/leaflet-dataclassification/tree/main/examples) folder. The examples use Leaflet v2.0.0-beta.6. For examples using Leaflet v1.9.4, the same examples can be found in the [Leaflet_v1](https://github.com/balladaniel/leaflet-dataclassification/tree/main/examples/leaflet_v1) subfolder.
 
 All features in the examples maps listed here have bound tooltips (a default Leaflet feature) for easier check of represented attribute values.
 
@@ -59,7 +59,7 @@ All features in the examples maps listed here have bound tooltips (a default Lea
 ## Usage
 The plugin aims to maintain compatibility with both Leaflet 2.0 and 1.9. Since the modernization brought by Leaflet 2.0, the plugin now has a separate ES module build and a global build, the latter of which reads Leaflet from the global `L` and adds the `L.DataClassification` class to it. Factory `L.dataClassification` is only added on Leaflet 1.x. ES module rewrite happened with plugin version 2.0 - see the [Release page](https://github.com/balladaniel/leaflet-dataclassification/releases/tag/v2.0) for a short migration guide.
 
-Tested with Leaflet v2.0.0-beta.5 and v1.9.4.
+Tested with Leaflet v2.0.0-beta.6 and v1.9.4.
 
 ### Node.js / npm
 
@@ -81,16 +81,16 @@ const layer = new DataClassification(data, {
 Include Leaflet 2.0 (in an import map) and the stylesheet of the plugin (`leaflet-dataclassification.css`). In your `module` type script, import the `DataClassification` class of the plugin's ES build, plus import parts of Leaflet you need.
 ``` html
 <!-- leaflet v2 with an import map -->	
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css" />
 <script type="importmap">
-    {"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.js"}}
+    {"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js"}}
 </script>
 <!-- leaflet-dataclassification (stylesheet only) -->	
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-dataclassification@2.0.0/dist/leaflet-dataclassification.css" />	
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-dataclassification@2.0.1/dist/leaflet-dataclassification.css" />	
 
 <script type="module">
     import {LeafletMap, TileLayer} from 'leaflet';
-    import {DataClassification} from 'https://cdn.jsdelivr.net/npm/leaflet-dataclassification@2.0.0/dist/leaflet-dataclassification.js';
+    import {DataClassification} from 'https://cdn.jsdelivr.net/npm/leaflet-dataclassification@2.0.1/dist/leaflet-dataclassification.js';
 
     const layer = new DataClassification(data, {
         mode: 'quantile',
@@ -106,11 +106,11 @@ Include Leaflet 2.0 (in an import map) and the stylesheet of the plugin (`leafle
 Leaflet 2.0 does not have factory functions, so if you load Leaflet 2.0's global `leaflet-global.js`, also load the plugin's global build `leaflet-dataclassification-global.js`. In this case use `new L.DataClassification(data, options)`.
 ``` html
 <!-- leaflet v2 GLOBAL -->	
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.css" />
-<script src="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet-global.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css" />
+<script src="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet-global.js"></script>
 <!-- leaflet-dataclassification GLOBAL -->	
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-dataclassification@2.0.0/dist/leaflet-dataclassification.css" />	
-<script src="https://cdn.jsdelivr.net/npm/leaflet-dataclassification@2.0.0/dist/leaflet-dataclassification-global.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-dataclassification@2.0.1/dist/leaflet-dataclassification.css" />	
+<script src="https://cdn.jsdelivr.net/npm/leaflet-dataclassification@2.0.1/dist/leaflet-dataclassification-global.js"></script>
 
 <script>
     const layer = new L.DataClassification(data, {
@@ -131,8 +131,8 @@ Include Leaflet v1.9.4 and the plugin itself: `leaflet-dataclassification.css`, 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <!-- leaflet-dataclassification plugin (GLOBAL for Leaflet 1.9!) -->	
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-dataclassification@2.0.0/dist/leaflet-dataclassification.css" />
-<script src="https://cdn.jsdelivr.net/npm/leaflet-dataclassification@2.0.0/dist/leaflet-dataclassification-global.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-dataclassification@2.0.1/dist/leaflet-dataclassification.css" />
+<script src="https://cdn.jsdelivr.net/npm/leaflet-dataclassification@2.0.1/dist/leaflet-dataclassification-global.js"></script>
 
 <script>
     const layer = L.dataClassification(d, {
