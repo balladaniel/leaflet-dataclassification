@@ -1,5 +1,5 @@
 /* @preserve
- * Plugin 'leaflet-dataclassification' 2.0.0
+ * Plugin 'leaflet-dataclassification' 2.0.1
  * 
  * Classifies point, line or polygon features by chosen quantitative-type attribute, 
  * stylizes features on map accordingly, 
